@@ -34,9 +34,9 @@ Desarrollar un verificador determinista que permita validar las acciones de cont
 
 ## Evidencia experimental
 
-- [Registro de auditoría](audit.log.jsonl)
-- [Resumen de los experimentos](experiment_summary.json)
-- [Caracterización del simulador](physics_sweep.json)
+- [Registro de auditoría](05_resultados/audit.log.jsonl)
+- [Resumen de los experimentos](05_resultados/experiment_summary.json)
+- [Caracterización del simulador](05_resultados/physics_sweep.json)
 
 La evaluación experimental del verificador utiliza propuestas preprogramadas para comprobar su comportamiento de forma controlada. La evaluación con un LLM local real constituye una etapa posterior de la investigación.
 
