@@ -1,36 +1,64 @@
 # GDA-OT
 
-## Descripción
+## Descripción del proyecto
 
-Proyecto académico de Ingeniería de Software de la Pontificia Universidad Católica del Ecuador, Sede Manabí, sobre un verificador determinista de propuestas de control para una bomba industrial simulada mediante Modbus/TCP.
+Desarrollo de un verificador determinista para validar acciones propuestas por un modelo de lenguaje de gran tamaño (LLM) local sobre una bomba industrial simulada mediante Modbus/TCP.
 
-Título del trabajo: Desarrollo de un verificador determinista para validar acciones propuestas por un modelo de lenguaje de gran tamaño (LLM) local sobre una bomba industrial simulada mediante Modbus/TCP.
+GDA-OT es una arquitectura de verificación que evalúa las propuestas de control antes de permitir su ejecución en un entorno industrial simulado. El sistema utiliza reglas predefinidas, permisos de autorización y condiciones de seguridad para determinar si una acción puede ejecutarse, debe rechazarse o requiere supervisión humana.
 
-## Contenido
+## Objetivo
 
-| Carpeta | Contenido |
+Desarrollar un verificador determinista que permita validar las acciones de control propuestas por un LLM, considerando las condiciones operativas y los límites de seguridad de una bomba industrial simulada mediante Modbus/TCP.
+
+## Tecnologías utilizadas
+
+- Python
+- Modbus/TCP
+- PyModbus
+- JSON
+- Pytest
+- Matplotlib
+- Large Language Models (LLM)
+
+## Componentes del proyecto
+
+| Componente | Descripción |
 | --- | --- |
-| `00_configuracion` | Dependencias y configuración declarativa. |
-| `01_simulador` | Simulador de la bomba. |
-| `02_lazo_gdaot` | Componentes del sistema de verificación. |
-| `03_experimentos` | Código de experimentos y generación de figuras. |
-| `04_pruebas` | Pruebas automatizadas. |
-| `05_resultados` | Registros experimentales originales. |
+| Configuración | Dependencias, parámetros y reglas de validación. |
+| Simulador | Representación del comportamiento de una bomba industrial. |
+| Verificador determinista | Evaluación de las propuestas de control. |
+| Agente LLM | Componente destinado a la generación de propuestas. |
+| Auditoría | Registro de las acciones y decisiones del sistema. |
+| Experimentos | Evaluación del comportamiento del verificador. |
+| Pruebas automatizadas | Comprobación del funcionamiento del software. |
 
 ## Evidencia experimental
 
-- [Registro de auditoría](05_resultados/audit.log.jsonl)
-- [Resumen de los experimentos](05_resultados/experiment_summary.json)
-- [Caracterización del simulador](05_resultados/physics_sweep.json)
+- [Registro de auditoría](audit.log.jsonl)
+- [Resumen de los experimentos](experiment_summary.json)
+- [Caracterización del simulador](physics_sweep.json)
 
-Los registros se conservan tal como se recibieron en el archivo original. No han sido reproducidos ni verificados independientemente durante la preparación de este repositorio. Los experimentos reportados en el manuscrito emplean propuestas preprogramadas; la evaluación con un LLM local real queda pendiente.
+La evaluación experimental del verificador utiliza propuestas preprogramadas para comprobar su comportamiento de forma controlada. La evaluación con un LLM local real constituye una etapa posterior de la investigación.
 
-## Alcance y documentación
+## Documentación
 
-Uso académico en un entorno de simulación aislado. No conectar a equipos industriales reales ni exponer el simulador a redes externas. El código y los documentos originales se conservan sin modificaciones; su ejecución no ha sido comprobada en esta preparación. `PASOS.md` y `ESTRUCTURA.md` describen el proyecto original y pueden referirse a carpetas del artículo o documentación académica que no forman parte de este paquete. No incluir credenciales ni archivos de autenticación en el repositorio.
+- [Guía de configuración](PASOS.md)
+- [Estructura del proyecto](ESTRUCTURA.md)
+
+## Alcance
+
+El proyecto está orientado a la investigación académica y a la evaluación de mecanismos de verificación determinista en entornos industriales simulados.
 
 ## Información académica
 
-- Autor del trabajo: Diogo Alejandro Vela Macías.
-- Tutor académico: Alex Fernando Ricaurte Segovia.
-- Estado: investigación en revisión académica. Confirmar autorización de difusión antes de publicar.
+**Autor:** Diogo Alejandro Vela Macías
+
+**Tutor:** Alex Fernando Ricaurte Segovia
+
+**Carrera:** Ingeniería de Software
+
+**Institución:** Pontificia Universidad Católica del Ecuador
+
+**Sede:** Manabí
+
+**Ubicación:** Portoviejo, Ecuador
