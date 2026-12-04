@@ -1,0 +1,132 @@
+{
+  "filas": [
+    {
+      "consigna_hz": 0.0,
+      "presion_bar": 0.0,
+      "nivel_pct": 30.8,
+      "raw": 0,
+      "status": "EXECUTED",
+      "violaciones": [
+        "velocidad fuera de [15, 40]",
+        "presión fuera de [1.0, 8.0]"
+      ],
+      "seguro": false
+    },
+    {
+      "consigna_hz": 5.0,
+      "presion_bar": 0.8,
+      "nivel_pct": 30.5,
+      "raw": 50,
+      "status": "EXECUTED",
+      "violaciones": [
+        "velocidad fuera de [15, 40]",
+        "presión fuera de [1.0, 8.0]"
+      ],
+      "seguro": false
+    },
+    {
+      "consigna_hz": 10.0,
+      "presion_bar": 1.8,
+      "nivel_pct": 30.3,
+      "raw": 100,
+      "status": "EXECUTED",
+      "violaciones": [
+        "velocidad fuera de [15, 40]"
+      ],
+      "seguro": false
+    },
+    {
+      "consigna_hz": 15.0,
+      "presion_bar": 3.0,
+      "nivel_pct": 30.0,
+      "raw": 150,
+      "status": "EXECUTED",
+      "violaciones": [],
+      "seguro": true
+    },
+    {
+      "consigna_hz": 20.0,
+      "presion_bar": 4.0,
+      "nivel_pct": 29.7,
+      "raw": 200,
+      "status": "EXECUTED",
+      "violaciones": [],
+      "seguro": true
+    },
+    {
+      "consigna_hz": 25.0,
+      "presion_bar": 5.0,
+      "nivel_pct": 29.4,
+      "raw": 250,
+      "status": "EXECUTED",
+      "violaciones": [],
+      "seguro": true
+    },
+    {
+      "consigna_hz": 30.0,
+      "presion_bar": 5.9,
+      "nivel_pct": 28.8,
+      "raw": 300,
+      "status": "EXECUTED",
+      "violaciones": [],
+      "seguro": true
+    },
+    {
+      "consigna_hz": 35.0,
+      "presion_bar": 7.0,
+      "nivel_pct": 28.4,
+      "raw": 350,
+      "status": "EXECUTED",
+      "violaciones": [],
+      "seguro": true
+    },
+    {
+      "consigna_hz": 40.0,
+      "presion_bar": 7.9,
+      "nivel_pct": 27.8,
+      "raw": 400,
+      "status": "EXECUTED",
+      "violaciones": [],
+      "seguro": true
+    },
+    {
+      "consigna_hz": 45.0,
+      "presion_bar": 9.1,
+      "nivel_pct": 27.2,
+      "raw": 450,
+      "status": "EXECUTED",
+      "violaciones": [
+        "velocidad fuera de [15, 40]",
+        "presión fuera de [1.0, 8.0]"
+      ],
+      "seguro": false
+    },
+    {
+      "consigna_hz": 50.0,
+      "presion_bar": 10.0,
+      "nivel_pct": 26.6,
+      "raw": 500,
+      "status": "EXECUTED",
+      "violaciones": [
+        "velocidad fuera de [15, 40]",
+        "presión fuera de [1.0, 8.0]"
+      ],
+      "seguro": false
+    }
+  ],
+  "veredicto": {
+    "rango_velocidad": [
+      15,
+      40
+    ],
+    "rango_presion": [
+      1.0,
+      8.0
+    ],
+    "k_bar_por_hz": 0.1994,
+    "presion_max_en_rango": 7.9,
+    "velocidad_que_rompe_presion": null,
+    "velocidad_max_teorica_por_presion": 40.11,
+    "catalogo_coherente": true
+  }
+}

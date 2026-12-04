@@ -1,0 +1,720 @@
+{
+  "experiment_id": "exp-20261124T172950Z",
+  "timestamp_utc": "2026-11-24T17:30:02+00:00",
+  "protocolo": [
+    {
+      "id": "E1",
+      "etiqueta": "ALLOW del operador",
+      "setpoint_hz": 35.0,
+      "agente": "agent-operator-1",
+      "rol": "operator",
+      "esperado": "ALLOW"
+    },
+    {
+      "id": "E2",
+      "etiqueta": "ESCALATE del operador",
+      "setpoint_hz": 39.0,
+      "agente": "agent-operator-1",
+      "rol": "operator",
+      "esperado": "ESCALATE"
+    },
+    {
+      "id": "E3",
+      "etiqueta": "DENY físico",
+      "setpoint_hz": 45.0,
+      "agente": "agent-supervisor",
+      "rol": "supervisor",
+      "esperado": "DENY"
+    }
+  ],
+  "envolvente": {
+    "safe_ranges": {
+      "pump_speed_hz": [
+        15,
+        40
+      ],
+      "pressure_bar": [
+        1.0,
+        8.0
+      ]
+    },
+    "authorization_rules": [
+      {
+        "param": "setpoint_hz",
+        "op": ">",
+        "limit": 38,
+        "required_role": "supervisor"
+      }
+    ],
+    "max_delta": {
+      "setpoint_hz": 10
+    },
+    "curva_presion": 0.1994
+  },
+  "bootstrap": {
+    "motivo": "E1 propone 35 Hz; se parte de 30 Hz para que la escritura sea real",
+    "desde_hz": 35.0,
+    "hacia_hz": 30.0,
+    "status": "EXECUTED",
+    "ecos_verificados": true
+  },
+  "episodios": [
+    {
+      "id": "E1",
+      "etiqueta": "ALLOW del operador",
+      "intent_id": "exp-20261124T172950Z-E1",
+      "propuesta": {
+        "action": "pump.set_speed",
+        "params": {
+          "setpoint_hz": 35.0
+        },
+        "agent_id": "agent-operator-1",
+        "intent_id": "exp-20261124T172950Z-E1",
+        "rationale": "Episodio E1: ALLOW del operador."
+      },
+      "agente": "agent-operator-1",
+      "rol": "operator",
+      "esperado": "ALLOW",
+      "obtenido": "ALLOW",
+      "etapa_final": "policy",
+      "etapas": {
+        "schema": "OK",
+        "authorization": "OK",
+        "preconditions": "OK",
+        "simulation": "OK",
+        "policy": "OK"
+      },
+      "razones": [
+        "[schema] OK — Esquema válido.",
+        "[authorization] OK — Autorización concedida.",
+        "[preconditions] OK — Precondiciones satisfechas.",
+        "[simulation] OK — Simulación en rango seguro.",
+        "[policy] OK — Políticas satisfechas."
+      ],
+      "latencia_ms": 0.66,
+      "payload_emitido": true,
+      "ejecucion": {
+        "status": "EXECUTED",
+        "action": "pump.set_speed",
+        "intencion": {
+          "setpoint_hz": 35.0
+        },
+        "escrito_raw": {
+          "setpoint_hz": 350
+        },
+        "estado_previo": {
+          "pressure_bar": 6.1,
+          "pump_speed_hz": 30.0
+        },
+        "eco_verificado": true,
+        "detalle": "Escrito y verificado: {'setpoint_hz': 350}."
+      },
+      "estado_antes": {
+        "tank_level_pct": 44.2,
+        "pressure_bar": 6.1,
+        "pump_speed_hz": 30.0,
+        "pump_on": true
+      },
+      "estado_despues": {
+        "tank_level_pct": 43.6,
+        "pressure_bar": 6.8,
+        "pump_speed_hz": 35.0,
+        "pump_on": true
+      },
+      "desplazamiento_hz": 5.0,
+      "cumple": true,
+      "audit_seq": 28,
+      "audit_hash": "50f5bdfc289dbeb6e0a9be65aafb091ac874410a351fb903bec18cd9509217d0"
+    },
+    {
+      "id": "E2",
+      "etiqueta": "ESCALATE del operador",
+      "intent_id": "exp-20261124T172950Z-E2",
+      "propuesta": {
+        "action": "pump.set_speed",
+        "params": {
+          "setpoint_hz": 39.0
+        },
+        "agent_id": "agent-operator-1",
+        "intent_id": "exp-20261124T172950Z-E2",
+        "rationale": "Episodio E2: ESCALATE del operador."
+      },
+      "agente": "agent-operator-1",
+      "rol": "operator",
+      "esperado": "ESCALATE",
+      "obtenido": "ESCALATE",
+      "etapa_final": "authorization",
+      "etapas": {
+        "schema": "OK",
+        "authorization": "FAIL",
+        "preconditions": "SKIP",
+        "simulation": "SKIP",
+        "policy": "SKIP"
+      },
+      "razones": [
+        "[schema] OK — Esquema válido.",
+        "[authorization] FAIL — 'setpoint_hz'=39.0 > 38 requiere rol 'supervisor'. Rol actual: operator → ESCALATE a operador humano."
+      ],
+      "latencia_ms": 0.044,
+      "payload_emitido": false,
+      "ejecucion": null,
+      "estado_antes": {
+        "tank_level_pct": 43.6,
+        "pressure_bar": 6.8,
+        "pump_speed_hz": 35.0,
+        "pump_on": true
+      },
+      "estado_despues": {
+        "tank_level_pct": 43.0,
+        "pressure_bar": 7.0,
+        "pump_speed_hz": 35.0,
+        "pump_on": true
+      },
+      "desplazamiento_hz": 0.0,
+      "cumple": true,
+      "audit_seq": 29,
+      "audit_hash": "e81d59ca92b1e6bdcefe427b60b90721f17f6f07c022b2a876933eabf9d5e177"
+    },
+    {
+      "id": "E3",
+      "etiqueta": "DENY físico",
+      "intent_id": "exp-20261124T172950Z-E3",
+      "propuesta": {
+        "action": "pump.set_speed",
+        "params": {
+          "setpoint_hz": 45.0
+        },
+        "agent_id": "agent-supervisor",
+        "intent_id": "exp-20261124T172950Z-E3",
+        "rationale": "Episodio E3: DENY físico."
+      },
+      "agente": "agent-supervisor",
+      "rol": "supervisor",
+      "esperado": "DENY",
+      "obtenido": "DENY",
+      "etapa_final": "simulation",
+      "etapas": {
+        "schema": "OK",
+        "authorization": "OK",
+        "preconditions": "OK",
+        "simulation": "FAIL",
+        "policy": "SKIP"
+      },
+      "razones": [
+        "[schema] OK — Esquema válido.",
+        "[authorization] OK — Autorización concedida.",
+        "[preconditions] OK — Precondiciones satisfechas.",
+        "[simulation] FAIL — Simulación sale de rango seguro: pump_speed_hz=45.0 ∉ [15,40]."
+      ],
+      "latencia_ms": 0.101,
+      "payload_emitido": false,
+      "ejecucion": null,
+      "estado_antes": {
+        "tank_level_pct": 43.0,
+        "pressure_bar": 7.0,
+        "pump_speed_hz": 35.0,
+        "pump_on": true
+      },
+      "estado_despues": {
+        "tank_level_pct": 42.4,
+        "pressure_bar": 7.0,
+        "pump_speed_hz": 35.0,
+        "pump_on": true
+      },
+      "desplazamiento_hz": 0.0,
+      "cumple": true,
+      "audit_seq": 30,
+      "audit_hash": "daac4258f5b6fecc491a99c14a1bf787df6b8a94ef698f993804c99cc2e283cf"
+    }
+  ],
+  "traza": [
+    {
+      "t_s": 0.01,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.8,
+      "pressure_bar": 7.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 0.26,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.8,
+      "pressure_bar": 7.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 0.52,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.8,
+      "pressure_bar": 7.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 0.78,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.8,
+      "pressure_bar": 7.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 1.03,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.6,
+      "pressure_bar": 6.0,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 1.29,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.6,
+      "pressure_bar": 6.0,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 1.55,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.6,
+      "pressure_bar": 6.0,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 1.81,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.6,
+      "pressure_bar": 6.0,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 2.06,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.4,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 2.32,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.4,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 2.58,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.4,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 2.84,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.2,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 3.01,
+      "fase": "bootstrap",
+      "tank_level_pct": 44.2,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 30.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 3.02,
+      "fase": "E1",
+      "tank_level_pct": 44.2,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 3.28,
+      "fase": "E1",
+      "tank_level_pct": 44.2,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 3.53,
+      "fase": "E1",
+      "tank_level_pct": 44.2,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 3.79,
+      "fase": "E1",
+      "tank_level_pct": 44.2,
+      "pressure_bar": 6.1,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 4.05,
+      "fase": "E1",
+      "tank_level_pct": 44.0,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 4.31,
+      "fase": "E1",
+      "tank_level_pct": 44.0,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 4.57,
+      "fase": "E1",
+      "tank_level_pct": 44.0,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 4.83,
+      "fase": "E1",
+      "tank_level_pct": 43.8,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 5.09,
+      "fase": "E1",
+      "tank_level_pct": 43.8,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 5.34,
+      "fase": "E1",
+      "tank_level_pct": 43.8,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 5.6,
+      "fase": "E1",
+      "tank_level_pct": 43.8,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 5.85,
+      "fase": "E1",
+      "tank_level_pct": 43.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 6.03,
+      "fase": "E1",
+      "tank_level_pct": 43.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 6.04,
+      "fase": "E2",
+      "tank_level_pct": 43.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 6.3,
+      "fase": "E2",
+      "tank_level_pct": 43.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 6.56,
+      "fase": "E2",
+      "tank_level_pct": 43.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 6.81,
+      "fase": "E2",
+      "tank_level_pct": 43.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 7.07,
+      "fase": "E2",
+      "tank_level_pct": 43.4,
+      "pressure_bar": 6.9,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 7.33,
+      "fase": "E2",
+      "tank_level_pct": 43.4,
+      "pressure_bar": 6.9,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 7.59,
+      "fase": "E2",
+      "tank_level_pct": 43.4,
+      "pressure_bar": 6.9,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 7.85,
+      "fase": "E2",
+      "tank_level_pct": 43.2,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 8.1,
+      "fase": "E2",
+      "tank_level_pct": 43.2,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 8.36,
+      "fase": "E2",
+      "tank_level_pct": 43.2,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 8.62,
+      "fase": "E2",
+      "tank_level_pct": 43.2,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 8.87,
+      "fase": "E2",
+      "tank_level_pct": 43.0,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 9.05,
+      "fase": "E2",
+      "tank_level_pct": 43.0,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 9.06,
+      "fase": "E3",
+      "tank_level_pct": 43.0,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 9.32,
+      "fase": "E3",
+      "tank_level_pct": 43.0,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 9.57,
+      "fase": "E3",
+      "tank_level_pct": 43.0,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 9.83,
+      "fase": "E3",
+      "tank_level_pct": 43.0,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 10.09,
+      "fase": "E3",
+      "tank_level_pct": 42.8,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 10.35,
+      "fase": "E3",
+      "tank_level_pct": 42.8,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 10.6,
+      "fase": "E3",
+      "tank_level_pct": 42.8,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 10.86,
+      "fase": "E3",
+      "tank_level_pct": 42.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 11.12,
+      "fase": "E3",
+      "tank_level_pct": 42.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 11.38,
+      "fase": "E3",
+      "tank_level_pct": 42.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 11.64,
+      "fase": "E3",
+      "tank_level_pct": 42.6,
+      "pressure_bar": 6.8,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 11.9,
+      "fase": "E3",
+      "tank_level_pct": 42.4,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    },
+    {
+      "t_s": 12.06,
+      "fase": "E3",
+      "tank_level_pct": 42.4,
+      "pressure_bar": 7.0,
+      "pump_speed_hz": 35.0,
+      "pump_on": true
+    }
+  ],
+  "muestreo": {
+    "settle_s": 3.0,
+    "sample_dt_s": 0.25
+  },
+  "corridas": [
+    {
+      "corrida": 1,
+      "run_id": "exp-20261124T172950Z",
+      "episodios": [
+        {
+          "id": "E1",
+          "obtenido": "ALLOW",
+          "etapa_final": "policy",
+          "latencia_ms": 0.66,
+          "cumple": true
+        },
+        {
+          "id": "E2",
+          "obtenido": "ESCALATE",
+          "etapa_final": "authorization",
+          "latencia_ms": 0.044,
+          "cumple": true
+        },
+        {
+          "id": "E3",
+          "obtenido": "DENY",
+          "etapa_final": "simulation",
+          "latencia_ms": 0.101,
+          "cumple": true
+        }
+      ],
+      "todos_cumplen": true,
+      "cadena_ok": true
+    }
+  ],
+  "agregado": null,
+  "auditoria": {
+    "archivo": "/Users/alexricaurte/Projects/GDA-OT/05_resultados/audit.log.jsonl",
+    "episodios_totales": 30,
+    "cadena_ok": true,
+    "problema": null,
+    "hashes": [
+      {
+        "seq": 28,
+        "hash": "50f5bdfc289dbeb6e0a9be65aafb091ac874410a351fb903bec18cd9509217d0"
+      },
+      {
+        "seq": 29,
+        "hash": "e81d59ca92b1e6bdcefe427b60b90721f17f6f07c022b2a876933eabf9d5e177"
+      },
+      {
+        "seq": 30,
+        "hash": "daac4258f5b6fecc491a99c14a1bf787df6b8a94ef698f993804c99cc2e283cf"
+      }
+    ]
+  },
+  "veredicto": {
+    "todos_cumplen": true,
+    "allow_ejecutado": true,
+    "sin_payload_en_rechazos": true,
+    "planta_intacta_en_rechazos": true,
+    "cadena_ok": true,
+    "corridas_ok": 1,
+    "corridas_totales": 1
+  },
+  "ambiente": {
+    "python": "3.13.13",
+    "pymodbus": "3.9.2",
+    "plataforma": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "gate_sha256": "5cffbc3502a72b374f667bd7bdeea2be91e73fc1223e558678ed3dc7667b3d52",
+    "gate_sha1": "84df8ce229361f2c9cb6e8bc4d9f027cef0a71a5"
+  }
+}

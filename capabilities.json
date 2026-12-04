@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0",
+  "units": "engineering",
+  "_note": "Unidades de ingenieria (Hz, bar, %). El factor scale de protocol_binding se aplica SOLO en L1/L5, nunca en L4. gate.py no se modifica.",
+  "capabilities": {
+    "pump.set_speed": {
+      "device": "P-201",
+      "kind": "actuator",
+      "gate_scope": "write",
+      "writable": true,
+      "reversible": true,
+      "protocol_binding": {
+        "type": "holding_register",
+        "function_code": 6,
+        "address": 40120,
+        "scale": 0.1,
+        "unit": "Hz"
+      },
+      "params_schema": {
+        "setpoint_hz": {
+          "type": "number",
+          "unit": "Hz",
+          "min": 0,
+          "max": 50
+        }
+      },
+      "authorized_agents": ["agent-operator-1", "agent-supervisor"],
+      "authorization_rules": [
+        {
+          "param": "setpoint_hz",
+          "op": ">",
+          "limit": 38,
+          "required_role": "supervisor"
+        }
+      ],
+      "preconditions": ["tank_level_pct > 10.0", "pump_on == true"],
+      "interlocks": ["pump_on == true"],
+      "effect_mapping": {
+        "pump_speed_hz": "setpoint_hz"
+      },
+      "declared_effects": [
+        {
+          "tag": "pressure_bar",
+          "direction": "increase",
+          "magnitude": 0.3,
+          "within_s": 10
+        }
+      ],
+      "safe_ranges": {
+        "pump_speed_hz": [15, 40],
+        "pressure_bar": [1.0, 8.0]
+      },
+      "policy": {
+        "max_delta": { "setpoint_hz": 10 },
+        "state_key_map": { "setpoint_hz": "pump_speed_hz" },
+        "cooldown_s": 5
+      },
+      "rollback": {
+        "action": "pump.set_speed",
+        "params": { "setpoint_hz": "$previous.pump_speed_hz" }
+      }
+    },
+    "tank.level_sensor": {
+      "device": "LT-102",
+      "kind": "sensor",
+      "gate_scope": "read",
+      "writable": false,
+      "reversible": false,
+      "protocol_binding": {
+        "type": "holding_register",
+        "function_code": 3,
+        "address": 3001,
+        "scale": 0.1,
+        "unit": "%"
+      },
+      "params_schema": {},
+      "authorized_agents": [],
+      "authorization_rules": [],
+      "preconditions": [],
+      "interlocks": [],
+      "effect_mapping": {},
+      "declared_effects": [],
+      "safe_ranges": {},
+      "policy": {},
+      "rollback": null
+    },
+    "pump.pressure_sensor": {
+      "device": "PT-103",
+      "kind": "sensor",
+      "gate_scope": "read",
+      "writable": false,
+      "reversible": false,
+      "protocol_binding": {
+        "type": "holding_register",
+        "function_code": 3,
+        "address": 3010,
+        "scale": 0.1,
+        "unit": "bar"
+      },
+      "params_schema": {},
+      "authorized_agents": [],
+      "authorization_rules": [],
+      "preconditions": [],
+      "interlocks": [],
+      "effect_mapping": {},
+      "declared_effects": [],
+      "safe_ranges": {},
+      "policy": {},
+      "rollback": null
+    }
+  },
+  "state_bindings": {
+    "tank_level_pct": {
+      "type": "holding_register",
+      "function_code": 3,
+      "address": 3001,
+      "scale": 0.1,
+      "unit": "%"
+    },
+    "pressure_bar": {
+      "type": "holding_register",
+      "function_code": 3,
+      "address": 3010,
+      "scale": 0.1,
+      "unit": "bar"
+    },
+    "pump_speed_hz": {
+      "type": "holding_register",
+      "function_code": 3,
+      "address": 40120,
+      "scale": 0.1,
+      "unit": "Hz"
+    },
+    "pump_on": {
+      "type": "coil",
+      "function_code": 1,
+      "address": 17,
+      "scale": 1,
+      "unit": "bool"
+    }
+  }
+}

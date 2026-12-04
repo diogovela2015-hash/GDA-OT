@@ -1,0 +1,7 @@
+# pymodbus.device (ModbusDeviceIdentification) se elimina en 3.10.0, y el
+# simulador depende de esa API. Verificado: 3.9.2 OK / 3.10.0 FAIL / 3.16.1 FAIL.
+pymodbus>=3.9,<3.10
+
+# Pruebas y artefactos del paper
+pytest>=8
+matplotlib>=3.8

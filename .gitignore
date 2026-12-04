@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Credenciales y configuraciones locales
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+
+# Archivos del sistema y editor
+.DS_Store
+__MACOSX/
+Thumbs.db
+.vscode/
+.idea/
