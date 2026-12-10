@@ -1,64 +1,50 @@
 # GDA-OT
 
-## Descripción del proyecto
+Deterministic verifier for validating actions intended to originate from a local large language model (LLM) in a simulated industrial pump using Modbus/TCP.
 
-Desarrollo de un verificador determinista para validar acciones propuestas por un modelo de lenguaje de gran tamaño (LLM) local sobre una bomba industrial simulada mediante Modbus/TCP.
+## Overview
 
-GDA-OT es una arquitectura de verificación que evalúa las propuestas de control antes de permitir su ejecución en un entorno industrial simulado. El sistema utiliza reglas predefinidas, permisos de autorización y condiciones de seguridad para determinar si una acción puede ejecutarse, debe rechazarse o requiere supervisión humana.
+GDA-OT evaluates proposed control actions against a declarative contract before execution in a simulated environment. The verifier checks the action schema, authorization, preconditions, projected state and policy constraints. It returns ALLOW, DENY or ESCALATE, with decisions recorded for subsequent inspection.
 
-## Objetivo
+## Research scope
 
-Desarrollar un verificador determinista que permita validar las acciones de control propuestas por un LLM, considerando las condiciones operativas y los límites de seguridad de una bomba industrial simulada mediante Modbus/TCP.
+The reported experiments use scripted proposals rather than a live local LLM, isolating the deterministic verifier from model variability. Evaluation with a local LLM and validation on physical equipment remain future work. This academic prototype is intended for isolated simulation and is not a certified industrial safety system.
 
-## Tecnologías utilizadas
+## Repository structure
 
-- Python
-- Modbus/TCP
-- PyModbus
-- JSON
-- Pytest
-- Matplotlib
-- Large Language Models (LLM)
-
-## Componentes del proyecto
-
-| Componente | Descripción |
+| Directory | Contents |
 | --- | --- |
-| Configuración | Dependencias, parámetros y reglas de validación. |
-| Simulador | Representación del comportamiento de una bomba industrial. |
-| Verificador determinista | Evaluación de las propuestas de control. |
-| Agente LLM | Componente destinado a la generación de propuestas. |
-| Auditoría | Registro de las acciones y decisiones del sistema. |
-| Experimentos | Evaluación del comportamiento del verificador. |
-| Pruebas automatizadas | Comprobación del funcionamiento del software. |
+| [00_configuracion](00_configuracion/) | Dependencies and declarative contract |
+| [01_simulador](01_simulador/) | Simulated pump station |
+| [02_lazo_gdaot](02_lazo_gdaot/) | Verifier and supporting components |
+| [03_experimentos](03_experimentos/) | Experimental and visualization scripts |
+| [04_pruebas](04_pruebas/) | Automated test definitions |
+| [05_resultados](05_resultados/) | Experimental records and derived documentation |
 
-## Evidencia experimental
+## Experimental evidence
 
-- [Registro de auditoría](05_resultados/audit.log.jsonl)
-- [Resumen de los experimentos](05_resultados/experiment_summary.json)
-- [Caracterización del simulador](05_resultados/physics_sweep.json)
+The manuscript reports the campaign of 3 November 2026 (run identifier `exp-20261103T174104Z`): five repetitions, 15 episodes and 15/15 verdicts matching the recorded expectations. These observations describe the tested configuration only.
 
-La evaluación experimental del verificador utiliza propuestas preprogramadas para comprobar su comportamiento de forma controlada. La evaluación con un LLM local real constituye una etapa posterior de la investigación.
+- [Campaign evidence and statistics](05_resultados/README.md)
+- [Derived campaign table](05_resultados/campaign_20261103.csv)
+- [Original audit log](05_resultados/audit.log.jsonl)
+- [Original simulator characterization](05_resultados/physics_sweep.json)
+- [Separate later experiment summary (24 November 2026)](05_resultados/experiment_summary.json)
 
-## Documentación
+Original experimental files are preserved unchanged.
 
-- [Guía de configuración](PASOS.md)
-- [Estructura del proyecto](ESTRUCTURA.md)
+## Reproducibility
 
-## Alcance
+- [Setup and test guide](PASOS.md)
+- [Detailed repository structure](ESTRUCTURA.md)
+- [Fixed source and evidence revision cited in the manuscript](https://github.com/diogovela2015-hash/GDA-OT/tree/81c68db678912e21d3a5e5301c22f7b8365dcddd)
 
-El proyecto está orientado a la investigación académica y a la evaluación de mecanismos de verificación determinista en entornos industriales simulados.
+The derived campaign table transcribes original audit records and does not represent new measurements.
 
-## Información académica
+## Academic information
 
-**Autor:** Diogo Alejandro Vela Macías
-
-**Tutor:** Alex Fernando Ricaurte Segovia
-
-**Carrera:** Ingeniería de Software
-
-**Institución:** Pontificia Universidad Católica del Ecuador
-
-**Sede:** Manabí
-
-**Ubicación:** Portoviejo, Ecuador
+**Author:** Diogo Alejandro Vela Macías  
+**Academic supervisor:** Alex Fernando Ricaurte Segovia  
+**Degree program:** Software Engineering  
+**Institution:** Pontificia Universidad Católica del Ecuador, Manabí Campus  
+**Location:** Portoviejo, Ecuador

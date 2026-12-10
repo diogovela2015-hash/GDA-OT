@@ -1,23 +1,21 @@
-# Estructura del proyecto GDA-OT
+# GDA-OT repository structure
 
-El repositorio contiene el software, las pruebas, la documentación técnica y los registros experimentales de la investigación.
+## 00_configuracion/
 
-## `00_configuracion/`
-
-Dependencias y contrato declarativo.
+Dependencies and declarative contract.
 
 - [capabilities.json](00_configuracion/capabilities.json)
 - [requirements.txt](00_configuracion/requirements.txt)
 
-## `01_simulador/`
+## 01_simulador/
 
-Representación de la estación de bombeo simulada.
+Simulated pump station.
 
 - [simulator.py](01_simulador/simulator.py)
 
-## `02_lazo_gdaot/`
+## 02_lazo_gdaot/
 
-Componentes del verificador determinista.
+Verifier and supporting components.
 
 - [actuator.py](02_lazo_gdaot/actuator.py)
 - [agent_llm.py](02_lazo_gdaot/agent_llm.py)
@@ -25,30 +23,32 @@ Componentes del verificador determinista.
 - [gate.py](02_lazo_gdaot/gate.py)
 - [state_reader.py](02_lazo_gdaot/state_reader.py)
 
-## `03_experimentos/`
+## 03_experimentos/
 
-Evaluación, caracterización y visualización.
+Experimental evaluation, characterization and visualization scripts.
 
 - [make_figures.py](03_experimentos/make_figures.py)
 - [run_experiment.py](03_experimentos/run_experiment.py)
 - [validate_physics.py](03_experimentos/validate_physics.py)
 
-## `04_pruebas/`
+## 04_pruebas/
 
-Pruebas unitarias y de integración.
+Unit test definitions and integration test script.
 
 - [test_full_loop.py](04_pruebas/test_full_loop.py)
 - [test_gda_ot.py](04_pruebas/test_gda_ot.py)
 
-## `05_resultados/`
+## 05_resultados/
 
-Registros y datos experimentales.
+Original artifacts and derived campaign documentation.
 
-- [audit.log.jsonl](05_resultados/audit.log.jsonl)
-- [experiment_summary.json](05_resultados/experiment_summary.json)
-- [physics_sweep.json](05_resultados/physics_sweep.json)
+- [audit.log.jsonl](05_resultados/audit.log.jsonl): original audit records.
+- [experiment_summary.json](05_resultados/experiment_summary.json): later run summary.
+- [physics_sweep.json](05_resultados/physics_sweep.json): simulator characterization.
+- [README.md](05_resultados/README.md): provenance, campaign selection and statistics.
+- [campaign_20261103.csv](05_resultados/campaign_20261103.csv): derived table.
 
-## Documentación
+## Documentation
 
-- [README.md](README.md): descripción, objetivo y alcance.
-- [PASOS.md](PASOS.md): configuración, pruebas unitarias y consulta de registros.
+- [README.md](README.md): overview, scope and evidence.
+- [PASOS.md](PASOS.md): environment preparation, unit tests and evidence review.

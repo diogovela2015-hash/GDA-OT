@@ -1,15 +1,15 @@
-# GDA-OT: guía de configuración y consulta
+# GDA-OT: setup and evidence guide
 
-El proyecto está destinado a la investigación en un entorno de simulación aislado. La evaluación reportada utiliza propuestas preprogramadas; la evaluación con un LLM local permanece pendiente.
+This research prototype is intended for isolated simulation. The reported campaign uses scripted proposals; evaluation with a local LLM remains future work.
 
-## Requisitos
+## Requirements
 
-- Python 3.13, versión indicada en la documentación original.
-- Dependencias especificadas en [requirements.txt](00_configuracion/requirements.txt).
+- Python 3.13 (the version family recorded in the later experimental summary).
+- Dependencies listed in [requirements.txt](00_configuracion/requirements.txt).
 
-## Preparación del entorno
+## Environment preparation
 
-Desde la raíz del repositorio, crea un entorno virtual e instala las dependencias.
+From the repository root:
 
 ### Windows (PowerShell)
 
@@ -18,16 +18,16 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r 00_configuracion/requirements.txt
 ```
 
-### Linux y macOS
+### Linux and macOS
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r 00_configuracion/requirements.txt
 ```
 
-## Pruebas unitarias
+## Unit tests
 
-Las pruebas unitarias comprueban el catálogo, las decisiones del verificador, la auditoría y otros componentes mediante datos de prueba. No requieren un equipo industrial real.
+The repository contains 44 test definitions in [test_gda_ot.py](04_pruebas/test_gda_ot.py). These use test data to exercise the verifier and related components. Results must be established by a fresh execution in the chosen environment.
 
 Windows (PowerShell):
 
@@ -36,37 +36,17 @@ $env:PYTHONPATH = "$PWD/02_lazo_gdaot;$PWD/03_experimentos;$PWD/04_pruebas"
 .\.venv\Scripts\python.exe -m pytest -q 04_pruebas/test_gda_ot.py
 ```
 
-Linux y macOS:
+Linux and macOS:
 
 ```bash
 export PYTHONPATH="$PWD/02_lazo_gdaot:$PWD/03_experimentos:$PWD/04_pruebas"
 .venv/bin/python -m pytest -q 04_pruebas/test_gda_ot.py
 ```
 
-La documentación original reporta 44 pruebas unitarias. Los resultados de una nueva ejecución deben comprobarse de forma independiente.
+## Reviewing the reported experiment
 
-## Evidencia experimental
+Use the [campaign evidence guide](05_resultados/README.md) and [derived campaign table](05_resultados/campaign_20261103.csv) to locate the original 15 episodes and reproduce the descriptive statistics.
 
-- [Registro de auditoría](05_resultados/audit.log.jsonl): propuestas, decisiones y resultados registrados.
-- [Resumen de los experimentos](05_resultados/experiment_summary.json): resultados y métricas de las ejecuciones reportadas.
-- [Caracterización del simulador](05_resultados/physics_sweep.json): datos del comportamiento de la planta simulada.
+The existing [experiment summary](05_resultados/experiment_summary.json) corresponds to a later three-episode run. It must not be substituted for the reported five-repetition campaign. Preserve original results; any new runs or figures should be kept in a separate working copy and identified as new evidence. Do not connect the prototype to physical industrial equipment.
 
-Los registros incluidos constituyen la evidencia experimental de referencia. Los scripts de experimentación pueden generar o modificar archivos de resultados; las nuevas ejecuciones deben realizarse en una copia de trabajo separada para preservar la evidencia original.
-
-## Generación de figuras
-
-El script de visualización permite generar figuras a partir de los registros existentes, en un directorio de salida independiente del manuscrito.
-
-Windows:
-
-```powershell
-.\.venv\Scripts\python.exe 03_experimentos/make_figures.py --outdir figuras
-```
-
-Linux y macOS:
-
-```bash
-.venv/bin/python 03_experimentos/make_figures.py --outdir figuras
-```
-
-Consulta [ESTRUCTURA.md](ESTRUCTURA.md) para conocer los componentes y archivos del repositorio.
+See [ESTRUCTURA.md](ESTRUCTURA.md) and the [fixed manuscript revision](https://github.com/diogovela2015-hash/GDA-OT/tree/81c68db678912e21d3a5e5301c22f7b8365dcddd).
